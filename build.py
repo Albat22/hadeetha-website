@@ -1,5 +1,6 @@
 """Build index.html and en.html (self-contained files) from source/. Run: python3 build.py"""
 import base64
+import json
 import re
 from pathlib import Path
 
@@ -15,6 +16,14 @@ def image(name):
     return "data:image/webp;base64," + b64(SRC / "images" / f"{name}.webp")
 
 
+def video(name, kind):
+    return f"data:video/{kind};base64," + b64(SRC / "video" / f"{name}.{kind}")
+
+
+SIZES = json.loads((SRC / "images" / "sizes.json").read_text())
+# each object: image, real width and height, width on screen
+OBJ = json.dumps([[image(f"objects/{o['file']}"), o["width"], o["height"], o["show"]] for o in SIZES["objects"]])
+
 html = (SRC / "index.src.html").read_text(encoding="utf-8")
 css = (SRC / "fonts" / "fonts.css").read_text(encoding="utf-8")
 css = re.sub(r"url\(([^)]+)\)", lambda m: f"url(data:font/woff2;base64,{b64(SRC / 'fonts' / m[1])})", css)
@@ -23,12 +32,15 @@ html = html.replace("/*FONTS*/", css)
 html = html.replace("<!--LOGO-->", (SRC / "logo.svgfrag").read_text(encoding="utf-8"))
 html = html.replace(
     "<script>\nconst PHONE",
-    f'<script>\nconst CERT_AR="{image("cert-ar")}",CERT_EN="{image("cert-en")}";\nconst PHONE',
+    f'<script>\nconst CERT_AR="{image("cert-ar")}",CERT_EN="{image("cert-en")}";\nconst OBJ={OBJ};\nconst PHONE',
 ).replace('src="certar.webp"', "")
-for name in ("hero", "off"):
+for name in ("crise", "rise"):
+    for kind in ("webm", "mp4"):
+        html = html.replace(f'src="{name}.{kind}"', f'src="{video(name, kind)}"')
+for name in ("hero", "off", "codes", "cta"):
     html = html.replace(f"{name}.webp", image(name))
 for i in range(1, 8):
-    html = html.replace(f'src="c{i}.png"', f'src="{image(f"c{i}")}"')
+    html = html.replace(f'src="c{i}.png"', f'src="{image(f"c{i}")}" style="--w:{SIZES["clientLogoWidths"][i - 1]}"')
 
 english = (
     html.replace('<html lang="ar" dir="rtl">', '<html lang="en" dir="ltr">')

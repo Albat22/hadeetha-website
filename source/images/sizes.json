@@ -1,0 +1,97 @@
+{
+ "objects": [
+  {
+   "file": 0,
+   "width": 349,
+   "height": 406,
+   "show": 142.7
+  },
+  {
+   "file": 1,
+   "width": 339,
+   "height": 302,
+   "show": 176.0
+  },
+  {
+   "file": 2,
+   "width": 271,
+   "height": 355,
+   "show": 126.7
+  },
+  {
+   "file": 3,
+   "width": 322,
+   "height": 370,
+   "show": 144.5
+  },
+  {
+   "file": 4,
+   "width": 351,
+   "height": 301,
+   "show": 176.0
+  },
+  {
+   "file": 5,
+   "width": 392,
+   "height": 361,
+   "show": 176.0
+  },
+  {
+   "file": 6,
+   "width": 298,
+   "height": 341,
+   "show": 145.1
+  },
+  {
+   "file": 7,
+   "width": 374,
+   "height": 262,
+   "show": 176.0
+  },
+  {
+   "file": 8,
+   "width": 332,
+   "height": 299,
+   "show": 176.0
+  },
+  {
+   "file": 9,
+   "width": 352,
+   "height": 365,
+   "show": 162.0
+  },
+  {
+   "file": 10,
+   "width": 386,
+   "height": 332,
+   "show": 190.0
+  },
+  {
+   "file": 11,
+   "width": 293,
+   "height": 391,
+   "show": 125.9
+  },
+  {
+   "file": 12,
+   "width": 239,
+   "height": 332,
+   "show": 120.9
+  },
+  {
+   "file": 13,
+   "width": 324,
+   "height": 391,
+   "show": 190.6
+  }
+ ],
+ "clientLogoWidths": [
+  106.9,
+  108.2,
+  69.2,
+  104.5,
+  107.2,
+  138.0,
+  69.6
+ ]
+}

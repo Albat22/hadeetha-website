@@ -86,7 +86,7 @@ def area(loc,tgt,sx,sy,p,c):
     l=bpy.data.lights.new('a','AREA');l.shape='RECTANGLE';l.size=sx;l.size_y=sy;l.energy=p;l.color=c;o=bpy.data.objects.new('a',l);o.location=loc;o.rotation_euler=(Vector(tgt)-Vector(loc)).to_track_quat('-Z','Y').to_euler();o.visible_camera=False;C.objects.link(o)
 area((-7,-1.5,4),(-1,0,1),1.2,6,520,(.62,.74,1));area((8.5,1.5,5.5),(0,0,1),1.0,6,560,(.70,.80,1));area((0,-5,7.5),(-.5,0,.5),6,2,330,(1,.93,.88));area((-.5,3.5,7),(-.5,0,1),5,1,260*max(SUN,.15),(1,.55,.3))
 w=bpy.data.worlds.new('w');S.world=w;w.use_nodes=True;bg=w.node_tree.nodes['Background'];bg.inputs[0].default_value=(.010,.018,.075,1);bg.inputs[1].default_value=1
-cam=bpy.data.cameras.new('c');cam.lens=51;co=bpy.data.objects.new('c',cam);co.location=(-.3,-16.6,3.6);co.rotation_euler=(Vector((-.3,0,2.0))-co.location).to_track_quat('-Z','Y').to_euler();cam.shift_x=.2;C.objects.link(co);S.camera=co
+cam=bpy.data.cameras.new('c');cam.lens=51;co=bpy.data.objects.new('c',cam);co.location=(-.3,-16.6,3.6);co.rotation_euler=(Vector((-.3,0,2.0))-co.location).to_track_quat('-Z','Y').to_euler();cam.shift_x=.172;C.objects.link(co);S.camera=co
 cam.dof.use_dof=True;cam.dof.focus_distance=16.3;cam.dof.aperture_fstop=1.4
 R=S.render;R.engine='CYCLES';R.resolution_x=W;R.resolution_y=H;R.filepath=OUT;cy=S.cycles;cy.samples=SPP;cy.use_denoising=True;cy.denoiser='OPENIMAGEDENOISE';cy.max_bounces=18;cy.transmission_bounces=18;cy.glossy_bounces=6;cy.diffuse_bounces=3;cy.sample_clamp_indirect=6;cy.use_adaptive_sampling=True
 S.view_settings.view_transform='Standard'
