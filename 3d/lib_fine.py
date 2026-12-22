@@ -37,6 +37,11 @@ def lathe(n,p,m,loc,seg=128,r=.03):
         if d>.09:
             for t in(.012/d,.03/d,1-.03/d,1-.012/d):q.append((a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t))
         q.append(b)
+    p=q;q=[p[0]]
+    for a,b in zip(p,p[1:]):
+        ns=max(1,int(math.hypot(b[0]-a[0],b[1]-a[1])/.05)) if m.name.split('.')[0] in ('g','oil','jet','wat','bl') else 1
+        q+=[(a[0]+(b[0]-a[0])*kk/ns,a[1]+(b[1]-a[1])*kk/ns) for kk in range(1,ns+1)]
+    if len(q)>len(p):seg=max(seg,512)
     p=q;v=[];f=[]
     for(x,z)in p:
         for i in range(seg):
