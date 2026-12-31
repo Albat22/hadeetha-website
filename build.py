@@ -21,8 +21,8 @@ def video(name, kind):
 
 
 SIZES = json.loads((SRC / "images" / "sizes.json").read_text())
-# each object: image, real width and height, width on screen
-OBJ = json.dumps([[image(f"objects/{o['file']}"), o["width"], o["height"], o["show"]] for o in SIZES["objects"]])
+# each field: dot drawing and the real sample
+HT = json.dumps([[image(f'fields/h{i}'), image(f'fields/c{i}')] for i in range(9)])
 
 html = (SRC / "index.src.html").read_text(encoding="utf-8")
 css = (SRC / "fonts" / "fonts.css").read_text(encoding="utf-8")
@@ -32,12 +32,9 @@ html = html.replace("/*FONTS*/", css)
 html = html.replace("<!--LOGO-->", (SRC / "logo.svgfrag").read_text(encoding="utf-8"))
 html = html.replace(
     "<script>\nconst PHONE",
-    f'<script>\nconst CERT_AR="{image("cert-ar")}",CERT_EN="{image("cert-en")}";\nconst OBJ={OBJ};\nconst PHONE',
+    f'<script>\nconst CERT_AR="{image("cert-ar")}",CERT_EN="{image("cert-en")}";\nconst HT={HT};\nconst PHONE',
 ).replace('src="certar.webp"', "")
-for name in ("crise", "rise"):
-    for kind in ("webm", "mp4"):
-        html = html.replace(f'src="{name}.{kind}"', f'src="{video(name, kind)}"')
-for name in ("hero", "off", "codes", "cta"):
+for name in ():
     html = html.replace(f"{name}.webp", image(name))
 for i in range(1, 8):
     html = html.replace(f'src="c{i}.png"', f'src="{image(f"c{i}")}" style="--w:{SIZES["clientLogoWidths"][i - 1]}"')
@@ -45,8 +42,8 @@ for i in range(1, 8):
 english = (
     html.replace('<html lang="ar" dir="rtl">', '<html lang="en" dir="ltr">')
     .replace('content="ar_IQ"', 'content="en_GB"')
-    .replace('content="https://alhadeethaiq.com/"', 'content="https://alhadeethaiq.com/en.html"')
-    .replace("https://alhadeethaiq.com/og.jpg", "https://alhadeethaiq.com/og-en.jpg")
+    .replace('content="https://albat22.github.io/hadeetha-website/"', 'content="https://albat22.github.io/hadeetha-website/en.html"')
+    .replace("https://albat22.github.io/hadeetha-website/og.jpg", "https://albat22.github.io/hadeetha-website/og-en.jpg")
 )
 HEAD = {
     r'<title>.*?</title>':'<title>Proficiency testing for laboratories in Iraq | Al Hadeetha</title>',
